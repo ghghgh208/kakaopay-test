@@ -66,6 +66,23 @@ KAKAOPAY_SECRET_KEY=your_secret_key
 3. KakaoPay 결제 진행
 4. `/api/payments/kakaopay/approve` 최종 승인
 
+## Demo
+
+- Live Demo: (추가 예정)
+- Test Product: `p-001`, `p-002`
+
+## About
+
+- 목표: PG사 연동을 기초부터 이해하고 직접 구현
+- 포지션: Frontend / Fullstack 지향
+- 연락: (추가 예정)
+
+## Troubleshooting
+
+- `Invalid environment variables` → `.env.local` 값 확인 후 재시작
+- `API 호출값 중 유효하지 않은 값` → 카카오 콘솔에 도메인 등록 필요
+- `internal server error!` → 카카오 측 오류 가능, 잠시 후 재시도
+
 ## Notes
 
 - 데모용으로 pending 데이터는 메모리에 저장됩니다.
