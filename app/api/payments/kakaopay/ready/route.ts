@@ -47,6 +47,7 @@ export async function POST(req: Request) {
     const partner_order_id = orderId
     const partner_user_id = partnerUserId ?? "guest"
 
+    // 주문 합계 및 카카오페이 결제 정보 계산
     const { totalAmount, itemName, quantity } = computeOrder(draft)
 
     const approvalUrl = `${env.APP_URL}/orders/complete`
@@ -54,6 +55,7 @@ export async function POST(req: Request) {
     const cancelUrl = `${env.APP_URL}/orders/cancel`
 
 
+    // KakaoPay ready 요청 payload
     const payload = {
       cid: env.KAKAOPAY_CID,
       partner_order_id,

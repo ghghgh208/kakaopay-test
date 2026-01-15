@@ -19,11 +19,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: "Missing params" }, { status: 400 })
     }
 
+    // ready 단계에서 저장해둔 tid를 조회
     const pending = getPending(orderId)
     if (!pending) {
       return NextResponse.json({ message: "Order not found or expired" }, { status: 404 })
     }
 
+    // KakaoPay approve 요청 파라미터
     const params = new URLSearchParams({
       cid: env.KAKAOPAY_CID,
       tid: pending.tid,
